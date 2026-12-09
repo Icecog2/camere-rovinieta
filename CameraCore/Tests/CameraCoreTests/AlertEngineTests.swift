@@ -264,9 +264,11 @@ final class RealRouteTests: XCTestCase {
             d.autoConfirm = true
             d.go(to: end, step: 0.2)
             let kinds = d.fires.map { $0.alert.kind }
+            let tail = d.log.suffix(6).map { "\($0.km): \($0.event)" }.joined(separator: " | ")
+            let endInfo = " ||| km=\(d.km) dir=\(String(describing: e.status.direction)) routeKm=\(String(describing: e.status.routeKm)) onRoute=\(e.status.onRoute) parked=\(e.status.parked) tail=\(tail)"
             let dump = d.fires.map { String(format: "%.1f:%@", $0.km, $0.alert.kind == .before ? "b" : "a") }.joined(separator: " ")
-            XCTAssertEqual(kinds.filter { $0 == .before }.count, beforeCount, "de la \(start) la \(end): \(dump)")
-            XCTAssertTrue(afterRange.contains(kinds.filter { $0 == .after }.count), "de la \(start) la \(end): \(dump)")
+            XCTAssertEqual(kinds.filter { $0 == .before }.count, beforeCount, "de la \(start) la \(end): \(dump)\(endInfo)")
+            XCTAssertTrue(afterRange.contains(kinds.filter { $0 == .after }.count), "de la \(start) la \(end): \(dump)\(endInfo)")
             XCTAssertTrue(d.fires.allSatisfy { !$0.alert.offRoute })
         }
     }
