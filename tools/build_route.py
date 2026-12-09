@@ -31,7 +31,8 @@ OSRM = "https://router.project-osrm.org/route/v1/driving/"
 # caldarea opusa a unei autostrazi.
 WAYPOINTS = [
     ("Dej", 47.14266, 23.87598),
-    ("Jucu (DN1C)", 46.86000, 23.76100),
+    # Jucu NU e punct de trecere: un punct langa drum face OSRM sa faca o bucla
+    # (dus-intors) pana la el. DN1C trece oricum prin Jucu.
     # Centura Apahida-Valcele (DN1N / VOCE). Someseni NU e pus ca punct de
     # trecere: ar face un dus-intors pe Centura Cluj Nord-Est, iar o polilinie
     # care se suprapune pe ea insasi strica determinarea sensului.
@@ -210,17 +211,30 @@ def main():
         if status != "OK":
             problems.append(f"traseul trece pe la {name}")
 
-    # 3. suprapuneri (dus-intors) - ar strica determinarea sensului
-    overlap = 0
-    for i in range(0, len(simp), 5):
-        p = simp[i]
-        for j in range(len(simp) - 1):
-            if abs(cum[j] - cum[i]) > 3000 and haversine(p, simp[j]) < 40:
-                overlap += 1
-                print(f"  ATENTIE: suprapunere la km {cum[i] / 1000:.1f} cu km {cum[j] / 1000:.1f}")
+    # 3. suprapuneri / bucle (dus-intors): doua puncte la peste 100 m unul de altul
+    #    pe traseu, dar la sub 25 m in linie dreapta, strica determinarea sensului.
+    #    Se verifica pe geometria completa (nesimplificata).
+    full_cum = cumulative(pts)
+    overlaps = []
+    for i in range(0, len(pts), 2):
+        pi = pts[i]
+        for j in range(i + 1, len(pts)):
+            if full_cum[j] - full_cum[i] <= 100:
+                continue
+            if abs(pts[j][0] - pi[0]) > 0.0004 or abs(pts[j][1] - pi[1]) > 0.0006:
+                continue
+            if haversine(pi, pts[j]) < 25:
+                overlaps.append((full_cum[i] / 1000, full_cum[j] / 1000))
                 break
-    if overlap:
-        problems.append(f"{overlap} puncte unde traseul trece de doua ori pe acelasi loc")
+    merged = []
+    for a_km, b_km in overlaps:
+        if merged and a_km - merged[-1][1] < 0.5:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], b_km))
+        else:
+            merged.append((a_km, b_km))
+    for a_km, b_km in merged:
+        print(f"  ATENTIE: bucla pe traseu: km {a_km:.2f} se intoarce pe aceeasi cale pana la km {b_km:.2f}")
+        problems.append(f"bucla (dus-intors) intre km {a_km:.2f} si km {b_km:.2f}")
 
     # 4. camerele
     with open(CAMERAS, encoding="utf-8") as f:
