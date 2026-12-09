@@ -264,8 +264,9 @@ final class RealRouteTests: XCTestCase {
             d.autoConfirm = true
             d.go(to: end, step: 0.2)
             let kinds = d.fires.map { $0.alert.kind }
-            XCTAssertEqual(kinds.filter { $0 == .before }.count, beforeCount)
-            XCTAssertTrue(afterRange.contains(kinds.filter { $0 == .after }.count))
+            let dump = d.fires.map { String(format: "%.1f:%@", $0.km, $0.alert.kind == .before ? "b" : "a") }.joined(separator: " ")
+            XCTAssertEqual(kinds.filter { $0 == .before }.count, beforeCount, "de la \(start) la \(end): \(dump)")
+            XCTAssertTrue(afterRange.contains(kinds.filter { $0 == .after }.count), "de la \(start) la \(end): \(dump)")
             XCTAssertTrue(d.fires.allSatisfy { !$0.alert.offRoute })
         }
     }
