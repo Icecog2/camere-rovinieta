@@ -1,0 +1,31 @@
+{
+  "versiune": 1,
+  "actualizat": "2026-12-09",
+  "nota": "Coordonate ESTIMATE (eroare 0,5-2 km), puse pe axul drumului dupa rute OSRM si kilometrajul de pe bonurile TollRo / Wikipedia. Doar DN7 Seaca si pinul A10 ~km 9 sunt puncte date de Robert. sens: spre_bucuresti | spre_cluj | ambele. Ordinea e de la Dej/Cluj spre Bucuresti.",
+  "camere": [
+    {"id": "DN1C-JUCU",  "drum": "DN1C", "km": null,  "nume": "DN1C Jucu",                  "lat": 46.86000, "lon": 23.76100, "sens": "ambele",          "precizie_km": 2.0, "sursa": "estimat, localitate (traseul Cluj-Dej)"},
+    {"id": "DN1-VALCELE","drum": "DN1",  "km": 463,   "nume": "DN1 Vâlcele",                "lat": 46.68860, "lon": 23.62850, "sens": "ambele",          "precizie_km": 2.0, "sursa": "estimat, pe DN1 in dreptul Vâlcele (OSRM)"},
+    {"id": "DEX4-2",     "drum": "DEx4", "km": 2,     "nume": "DEx4 km 2",                  "lat": 46.60902, "lon": 23.68201, "sens": "ambele",          "precizie_km": 1.5, "sursa": "estimat, interpolare OSRM"},
+    {"id": "A3-15",      "drum": "A3",   "km": 15,    "nume": "A3 km 15",                   "lat": 46.56326, "lon": 23.75363, "sens": "spre_bucuresti",  "precizie_km": 1.5, "sursa": "estimat, intre Mihai Viteazu 11+506 si Tureni 20+716"},
+    {"id": "A10-69",     "drum": "A10",  "km": 69,    "nume": "A10 km 69",                  "lat": 46.51441, "lon": 23.78789, "sens": "spre_bucuresti",  "precizie_km": 1.5, "sursa": "estimat, interpolare OSRM"},
+    {"id": "A10-52",     "drum": "A10",  "km": 52,    "nume": "A10 km 52 (Mirăslău)",       "lat": 46.37803, "lon": 23.75013, "sens": "spre_bucuresti",  "precizie_km": 1.5, "sursa": "estimat, interpolare OSRM"},
+    {"id": "A10-28",     "drum": "A10",  "km": 28,    "nume": "A10 km 28",                  "lat": 46.18564, "lon": 23.68332, "sens": "ambele",          "precizie_km": 1.5, "sursa": "estimat, interpolare OSRM"},
+    {"id": "A10-25",     "drum": "A10",  "km": 25,    "nume": "A10 km 25 (Teiuș)",          "lat": 46.16313, "lon": 23.65967, "sens": "ambele",          "precizie_km": 1.5, "sursa": "estimat, interpolare OSRM"},
+    {"id": "A10-18",     "drum": "A10",  "km": 18,    "nume": "A10 km 18",                  "lat": 46.10792, "lon": 23.61260, "sens": "spre_cluj",       "precizie_km": 1.5, "sursa": "estimat, interpolare OSRM"},
+    {"id": "A10-15",     "drum": "A10",  "km": 15,    "nume": "A10 km 15 (Alba Iulia Nord)","lat": 46.08103, "lon": 23.60215, "sens": "spre_cluj",       "precizie_km": 1.5, "sursa": "estimat, interpolare OSRM"},
+    {"id": "A10-9",      "drum": "A10",  "km": 9,     "nume": "A10 ~km 9 (Alba Iulia Sud)", "lat": 46.03604, "lon": 23.58509, "sens": "spre_cluj",       "precizie_km": 0.5, "sursa": "pin dat de Robert"},
+    {"id": "A10-1",      "drum": "A10",  "km": 1,     "nume": "A10 km 0-1 (Sebeș)",         "lat": 45.97462, "lon": 23.56972, "sens": "spre_cluj",       "precizie_km": 1.5, "sursa": "estimat, langa nodul A1/A10"},
+    {"id": "A1-304",     "drum": "A1",   "km": 304,   "nume": "A1 km 304-305 (Sebeș Est)",  "lat": 45.94453, "lon": 23.59304, "sens": "spre_bucuresti",  "precizie_km": 2.0, "sursa": "estimat, nod Sebeș Est (OSRM)"},
+    {"id": "A1-296",     "drum": "A1",   "km": 296,   "nume": "A1 km 296",                  "lat": 45.92249, "lon": 23.68271, "sens": "spre_cluj",       "precizie_km": 1.5, "sursa": "estimat, interpolare OSRM"},
+    {"id": "A1-280",     "drum": "A1",   "km": 280,   "nume": "A1 km 280-281 (Apoldu)",     "lat": 45.87722, "lon": 23.86591, "sens": "spre_cluj",       "precizie_km": 1.0, "sursa": "estimat, interpolare OSRM"},
+    {"id": "A1-270",     "drum": "A1",   "km": 270,   "nume": "A1 km 270 (Săliște)",        "lat": 45.80727, "lon": 23.90765, "sens": "spre_bucuresti",  "precizie_km": 1.0, "sursa": "estimat, langa centrul CNAIR 269+900"},
+    {"id": "A1-267",     "drum": "A1",   "km": 267,   "nume": "A1 km 267-268",              "lat": 45.79537, "lon": 23.93465, "sens": "ambele",          "precizie_km": 1.0, "sursa": "estimat, interpolare OSRM"},
+    {"id": "A1-255",     "drum": "A1",   "km": 255,   "nume": "A1 km 255 (Sibiu Vest)",     "lat": 45.81457, "lon": 24.06878, "sens": "spre_cluj",       "precizie_km": 1.0, "sursa": "estimat, una din cele 2 camere intre km 251-255"},
+    {"id": "A1-251",     "drum": "A1",   "km": 251,   "nume": "A1 km 251 (centura Sibiu)",  "lat": 45.82599, "lon": 24.11363, "sens": "spre_cluj",       "precizie_km": 1.0, "sursa": "estimat, una din cele 2 camere intre km 251-255"},
+    {"id": "DN7-SEACA",  "drum": "DN7",  "km": null,  "nume": "DN7 Seaca",                  "lat": 45.21336, "lon": 24.35894, "sens": "ambele",          "precizie_km": 0.3, "sursa": "pin dat de Robert"},
+    {"id": "A1-70",      "drum": "A1",   "km": 70,    "nume": "A1 km 70 (Găești/Petrești)", "lat": 44.65448, "lon": 25.34565, "sens": "spre_cluj",       "precizie_km": 1.0, "sursa": "estimat, interpolare OSRM"},
+    {"id": "A1-23",      "drum": "A1",   "km": 23,    "nume": "A1 km 23 (Bolintin Deal)",   "lat": 44.46822, "lon": 25.83031, "sens": "ambele",          "precizie_km": 1.0, "sursa": "estimat, interpolare OSRM"},
+    {"id": "A0-76",      "drum": "A0",   "km": 76,    "nume": "A0 km 76 (nod DN5)",         "lat": 44.31330, "lon": 26.05613, "sens": "spre_cluj",       "precizie_km": 1.5, "sursa": "estimat, interpolare OSRM"},
+    {"id": "A0-80",      "drum": "A0",   "km": 80,    "nume": "A0 km 79-80",                "lat": 44.32624, "lon": 26.01768, "sens": "spre_bucuresti",  "precizie_km": 1.5, "sursa": "estimat, interpolare OSRM"}
+  ]
+}

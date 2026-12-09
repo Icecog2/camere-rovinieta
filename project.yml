@@ -1,0 +1,61 @@
+# Proiectul Xcode se genereaza din fisierul asta cu XcodeGen (pe GitHub Actions).
+# Fisierul .xcodeproj NU se tine in repo.
+name: CameraAlert
+options:
+  bundleIdPrefix: ro.oldsandy
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: ro
+
+packages:
+  CameraCore:
+    path: CameraCore
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    # Adresa listei de camere; workflow-ul de build o inlocuieste cu repo-ul real.
+    CAMERA_LIST_URL: "https://raw.githubusercontent.com/UTILIZATOR/REPO/main/cameras.json"
+
+targets:
+  CameraAlert:
+    type: application
+    platform: iOS
+    sources:
+      - path: CameraAlert
+      - path: cameras.json
+        buildPhase: resources
+    dependencies:
+      - package: CameraCore
+    scheme: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ro.oldsandy.cameraalert
+        PRODUCT_NAME: CameraAlert
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Support/Info.plist
+        CODE_SIGN_STYLE: Manual
+        DEVELOPMENT_TEAM: ""
+    info:
+      path: Support/Info.plist
+      properties:
+        CFBundleDisplayName: Camere Rovinietă
+        CFBundleDevelopmentRegion: ro
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UIApplicationSupportsIndirectInputEvents: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIBackgroundModes:
+          - location
+          - audio
+        CameraListURL: $(CAMERA_LIST_URL)
+        NSLocationWhenInUseUsageDescription: "Aplicația are nevoie de locația ta ca să știe unde ești pe traseul Cluj–București și să te anunțe din timp când te apropii de o cameră de rovinietă."
+        NSLocationAlwaysAndWhenInUseUsageDescription: "Te rog alege „Întotdeauna”: așa aplicația te poate anunța de camerele de rovinietă și când telefonul e blocat sau folosești altă aplicație (de exemplu GPS-ul). Locația nu pleacă de pe telefon."
+        NSMicrophoneUsageDescription: "După ce citește alerta, aplicația ascultă câteva secunde ca să poți confirma cu vocea („am înțeles”, „ok”, „gata”), fără să atingi telefonul în timp ce conduci."
+        NSSpeechRecognitionUsageDescription: "Recunoașterea vocală e folosită doar ca să înțeleagă când spui „am înțeles”, „ok” sau „gata” după o alertă."

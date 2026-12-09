@@ -1,0 +1,10 @@
+*.xcodeproj/
+build/
+Payload/
+*.ipa
+.build/
+.swiftpm/
+DerivedData/
+.DS_Store
+__pycache__/
+Support/Info.plist
